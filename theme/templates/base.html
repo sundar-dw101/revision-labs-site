@@ -1,0 +1,70 @@
+<!doctype html>
+{#- Child templates set these at their top level (outside blocks):
+    meta_title, meta_description, canonical_path, og_image, og_type -#}
+{%- set _title = (meta_title | default(SITENAME ~ ' | ' ~ SITE_TAGLINE)) | e -%}
+{%- set _description = (meta_description | default(SITE_DESCRIPTION)) | striptags | trim | e -%}
+{%- set _path = canonical_path | default('') -%}
+{%- set _image = og_image | default(DEFAULT_OG_IMAGE) -%}
+<html lang="{{ DEFAULT_LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ _title }}</title>
+  <meta name="description" content="{{ _description }}">
+  {% if robots | default(false) %}
+  <meta name="robots" content="{{ robots }}">
+  {% elif SITEURL %}
+  <link rel="canonical" href="{{ SITEURL }}/{{ _path }}">
+  <meta property="og:url" content="{{ SITEURL }}/{{ _path }}">
+  {% endif %}
+  <meta property="og:site_name" content="{{ SITENAME }}">
+  <meta property="og:title" content="{{ _title }}">
+  <meta property="og:description" content="{{ _description }}">
+  <meta property="og:type" content="{{ og_type | default('website') }}">
+  {% if _image %}
+  <meta property="og:image" content="{{ SITEURL }}/{{ _image }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {% else %}
+  <meta name="twitter:card" content="summary">
+  {% endif %}
+  <link rel="icon" href="{{ SITEURL }}/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ SITEURL }}/theme/css/site.css">
+  {% if FEED_ALL_ATOM %}
+  <link rel="alternate" type="application/atom+xml" title="{{ SITENAME }} Lab Notes" href="{{ FEED_DOMAIN }}/{{ FEED_ALL_ATOM }}">
+  {% endif %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ SITEURL }}/" aria-label="{{ SITENAME }} home">
+        {% if LOGO %}
+        <img src="{{ SITEURL }}/{{ LOGO }}" alt="{{ SITENAME }}" height="56">
+        {% else %}
+        <span class="wordmark">REVISION LABS <span>3D</span></span>
+        {% endif %}
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        {% for label, link in MENUITEMS %}
+        <a href="{{ SITEURL }}{{ link }}">{{ label }}</a>
+        {% endfor %}
+        <a class="nav-cta" href="{{ ETSY_SHOP_URL }}" target="_blank" rel="noopener">Shop on Etsy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; {{ COPYRIGHT_YEAR }} {{ SITENAME }} &middot; Mississauga, Ontario</p>
+      <p class="footer-links">
+        <a href="{{ ETSY_SHOP_URL }}" target="_blank" rel="noopener">Etsy shop</a>
+        {% if INSTAGRAM_URL %}<a href="{{ INSTAGRAM_URL }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
+        {% if CONTACT_EMAIL %}<a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>{% endif %}
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

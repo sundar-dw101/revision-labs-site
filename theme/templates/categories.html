@@ -1,0 +1,11 @@
+{# Not generated on this site (the *_SAVE_AS settings are blank). Kept so Pelican always finds a template. #}
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap page">
+  <ul class="note-list">
+    {% for a in articles %}
+    <li><h2><a href="{{ SITEURL }}/{{ a.url }}">{{ a.title }}</a></h2></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects (old site URLs -> new ones)
+/notes.html /notes/ 301
+# TODO: check the old repo for the URL of the "Welcome to Revision Labs 3D" note and add a line like:
+# /old-note-path /notes/ 301

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://revisionlabs3d.ca/sitemap.xml

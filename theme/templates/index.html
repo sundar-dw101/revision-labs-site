@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% set canonical_path = '' %}
+{% block content %}
+{% set products = pages | selectattr('template', 'equalto', 'product') | sort(attribute='order') | list %}
+{% set recent_notes = articles[:3] %}
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Revision Labs 3D</p>
+    <h1>Small fixes for everyday annoyances.</h1>
+    <p class="lede">Every product here started with something that didn't work quite right, and got revised until it did.</p>
+    <div class="hero-actions">
+      <a class="button" href="#products">See the products</a>
+      <a class="button button-ghost" href="{{ ETSY_SHOP_URL }}" target="_blank" rel="noopener">Visit the Etsy shop</a>
+    </div>
+  </div>
+</section>
+
+<section id="products" class="section">
+  <div class="wrap">
+    <h2 class="section-title">Products</h2>
+    <div class="card-grid">
+      {% for p in products %}
+      <article class="card">
+        <a class="card-link" href="{{ SITEURL }}/{{ p.url }}">
+          {% if p.image %}
+          <img class="card-img" src="{{ SITEURL }}/{{ p.image }}" alt="{{ p.title }}" loading="lazy">
+          {% else %}
+          <div class="card-img card-img-empty" aria-hidden="true"></div>
+          {% endif %}
+          <div class="card-body">
+            <p class="card-problem">{{ p.problem }}</p>
+            <h3>{{ p.title }}</h3>
+            <span class="card-more">How it works &rarr;</span>
+          </div>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if recent_notes %}
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title">Lab Notes</h2>
+      <a href="{{ SITEURL }}/notes/">All notes &rarr;</a>
+    </div>
+    <ul class="note-list">
+      {% for a in recent_notes %}
+      <li>
+        <time datetime="{{ a.date.isoformat() }}">{{ a.locale_date }}</time>
+        <h3><a href="{{ SITEURL }}/{{ a.url }}">{{ a.title }}</a></h3>
+        {% if a.description %}<p>{{ a.description }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
