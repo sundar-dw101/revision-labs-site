@@ -9,8 +9,6 @@ Description: A phone mount for the 2009–2014 Toyota Matrix that fits the unuse
 Etsy: https://www.etsy.com/ca/listing/4633834418/phone-mount-for-2009-2014-toyota-matrix
 Image: images/products/toyota-matrix-phone-mount.jpg
 
-<!-- TODO: replace the Etsy line above with the direct listing URL. -->
-<!-- TODO: add a photo: save it as content/images/products/toyota-matrix-phone-mount.jpg and add this line to the metadata block at the top:  Image: images/products/toyota-matrix-phone-mount.jpg -->
 
 ## Why it exists
 

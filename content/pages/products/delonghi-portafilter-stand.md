@@ -9,9 +9,6 @@ Description: A portafilter stand for the DeLonghi ECP3630 that holds the portafi
 Etsy: https://www.etsy.com/ca/listing/4475103467/delonghi-portafilter-stand-for-ecp-3630
 Image: images/products/delonghi-portafilter-stand.jpg
 
-<!-- TODO: replace the Etsy line above with the direct listing URL. -->
-<!-- TODO: add a photo: save it as content/images/products/delonghi-portafilter-stand.jpg and add this line to the metadata block at the top:  Image: images/products/delonghi-portafilter-stand.jpg -->
-<!-- TODO: check the Problem and Description lines above match how you describe this product on Etsy. -->
 
 ## Why it exists
 
