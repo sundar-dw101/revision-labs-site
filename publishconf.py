@@ -6,6 +6,12 @@ sys.path.append(os.curdir)
 from pelicanconf import *  # noqa: E402,F401,F403
 
 SITEURL = "https://revisionlabs3d.ca"
+
+# Preview builds (any branch except master) link to their own preview URL,
+# so the preview can be checked before merging.
+if os.environ.get("CF_PAGES") and os.environ.get("CF_PAGES_BRANCH") != "master":
+    SITEURL = os.environ.get("CF_PAGES_URL", SITEURL)
+
 RELATIVE_URLS = False
 
 FEED_DOMAIN = SITEURL
