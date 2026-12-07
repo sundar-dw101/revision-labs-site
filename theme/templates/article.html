@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% set meta_title = article.title ~ ' | ' ~ SITENAME %}
+{% set meta_description = article.description %}
+{% set canonical_path = article.url %}
+{% set og_image = article.image %}
+{% set og_type = 'article' %}
+{% block content %}
+<article class="wrap note">
+  <p class="back"><a href="{{ SITEURL }}/notes/">&larr; All Lab Notes</a></p>
+  <header>
+    <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
+    <h1>{{ article.title }}</h1>
+  </header>
+  <div class="prose">
+    {{ article.content | new_tab }}
+  </div>
+  {% if article.product %}
+  {% set related = pages | selectattr('slug', 'equalto', article.product) | first %}
+  {% if related %}
+  <aside class="related">
+    <p class="eyebrow">The product</p>
+    <h2><a href="{{ SITEURL }}/{{ related.url }}">{{ related.title }}</a></h2>
+    <a class="button" href="{{ related.etsy or ETSY_SHOP_URL }}" target="_blank" rel="noopener">View on Etsy</a>
+  </aside>
+  {% endif %}
+  {% endif %}
+</article>
+{% endblock %}

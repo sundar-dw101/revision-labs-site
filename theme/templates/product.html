@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% set meta_title = page.title ~ ' | ' ~ SITENAME %}
+{% set meta_description = page.description %}
+{% set canonical_path = page.url %}
+{% set og_image = page.image %}
+{% set og_type = 'product' %}
+{% block content %}
+<article class="wrap product">
+  <p class="back"><a href="{{ SITEURL }}/#products">&larr; All products</a></p>
+
+  <header class="product-head{{ ' has-image' if page.image else '' }}">
+    <div>
+      <p class="eyebrow">The problem</p>
+      <p class="product-problem">{{ page.problem }}</p>
+      <h1>{{ page.title }}</h1>
+      <a class="button" href="{{ page.etsy or ETSY_SHOP_URL }}" target="_blank" rel="noopener">View on Etsy</a>
+    </div>
+    {% if page.image %}
+    <img class="product-img" src="{{ SITEURL }}/{{ page.image }}" alt="{{ page.title }}">
+    {% endif %}
+  </header>
+
+  <div class="prose">
+    {{ page.content | new_tab }}
+  </div>
+
+  <p class="product-cta">
+    <a class="button" href="{{ page.etsy or ETSY_SHOP_URL }}" target="_blank" rel="noopener">Buy on Etsy</a>
+  </p>
+</article>
+{% endblock %}

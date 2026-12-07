@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% set meta_title = page.title ~ ' | ' ~ SITENAME %}
+{% set meta_description = page.description %}
+{% set canonical_path = page.url %}
+{% block content %}
+<section class="wrap page">
+  <h1>{{ page.title }}</h1>
+  <div class="prose intro">
+    {{ page.content | new_tab }}
+  </div>
+  {% if articles %}
+  <ul class="note-list">
+    {% for a in articles %}
+    <li>
+      <time datetime="{{ a.date.isoformat() }}">{{ a.locale_date }}</time>
+      <h2><a href="{{ SITEURL }}/{{ a.url }}">{{ a.title }}</a></h2>
+      {% if a.description %}<p>{{ a.description }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">No notes yet.</p>
+  {% endif %}
+</section>
+{% endblock %}
